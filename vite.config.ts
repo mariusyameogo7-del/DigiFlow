@@ -1,9 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
+// base './' : le site marche à la racine d'un domaine comme dans un sous-dossier.
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  base: './',
+  plugins: [react()],
 })
-
