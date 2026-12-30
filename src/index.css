@@ -23,8 +23,8 @@ h3 { font: 600 1.2rem/1.35 var(--titre); letter-spacing: -.01em; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .large { width: min(1160px, 100% - 40px); margin-inline: auto; }
 section { padding-block: clamp(68px, 9vw, 120px); }
-.passer { position: fixed; left: 20px; top: -80px; z-index: 30; padding: 12px 20px; background: #fff; color: var(--fond); }
-.passer:focus { top: 12px; }
+.passer { position: fixed; left: 20px; top: -80px; z-index: 30; opacity: 0; padding: 12px 20px; background: #fff; color: var(--fond); }
+.passer:focus { top: 12px; opacity: 1; }
 
 .titre { max-width: 680px; margin: 0 auto clamp(36px, 5vw, 60px); text-align: center; }
 .titre p { margin-top: 14px; color: var(--doux); font-size: 1.08rem; }
@@ -114,9 +114,10 @@ figcaption p { margin-top: 4px; color: var(--doux); font-size: 1rem; }
 .equipe li p { color: var(--doux); font-size: 1rem; line-height: 1.5; }
 .equipe li .fonction { margin-top: 8px; color: var(--orange); font-weight: 600; }
 .reseaux { display: flex; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--trait); }
-.reseaux a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(169 191 216 / .4); border-radius: 50%; transition: background .2s, color .2s; }
+.reseaux a { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; height: 44px; padding-inline: 11px; border: 1px solid rgb(169 191 216 / .4); border-radius: 22px; font-weight: 500; font-size: 1rem; text-decoration: none; transition: background .2s, color .2s; }
 .reseaux a:hover { background: var(--orange); border-color: var(--orange); color: var(--fond); }
 .reseaux svg { width: 20px; }
+.reseaux a:only-child { padding-inline: 14px 20px; }
 
 .questions { padding-top: 0; scroll-margin-top: 40px; }
 .questions .large > div:last-child { columns: 2; column-gap: 16px; }

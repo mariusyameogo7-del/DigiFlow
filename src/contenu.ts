@@ -70,9 +70,9 @@ export interface Membre {
 }
 
 export const equipe: Membre[] = [
-  { nom: 'Marius Yameogo', fonction: 'CEO', domaine: 'Marketing digital', photo: 'Marius', liens: {} },
-  { nom: 'Achille Damiba', fonction: 'Infographiste', domaine: 'Identité et supports visuels', photo: 'Damiba', liens: {} },
-  { nom: 'Gloria', fonction: 'Chargée de communication', domaine: 'Voix off', photo: 'Gloria', liens: {} },
+  { nom: 'Marius Yameogo', fonction: 'CEO', domaine: 'Marketing digital', photo: 'Marius', liens: { facebook: 'https://www.facebook.com/profile.php?id=100094013331592' } },
+  { nom: 'Achille Damiba', fonction: 'Infographiste', domaine: 'Identité et supports visuels', photo: 'Damiba', liens: { facebook: 'https://www.facebook.com/achille.damiba.3' } },
+  { nom: 'Gloria Loye', fonction: 'Chargée de communication', domaine: 'Voix off', photo: 'Gloria', liens: { facebook: 'https://www.facebook.com/gloria.loye' } },
 ]
 
 export const questions = [

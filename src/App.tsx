@@ -123,7 +123,7 @@ const App = () => (
                   {Object.values(m.liens).some(Boolean) && (
                     <div className="reseaux">
                       {reseaux.map(({ cle, nom, Icone }) => m.liens[cle] && (
-                        <a key={cle} href={m.liens[cle]} target="_blank" rel="noopener noreferrer" aria-label={`${nom} de ${m.nom}`}><Icone aria-hidden="true" /></a>
+                        <a key={cle} href={m.liens[cle]} target="_blank" rel="noopener noreferrer" aria-label={`${nom} : profil de ${m.nom}`}><Icone aria-hidden="true" />{Object.values(m.liens).filter(Boolean).length === 1 && nom}</a>
                       ))}
                     </div>
                   )}
