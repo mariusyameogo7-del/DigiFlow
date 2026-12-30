@@ -109,9 +109,14 @@ figcaption p { margin-top: 4px; color: var(--doux); font-size: 1rem; }
 .equipe ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 980px; margin-inline: auto; }
 .equipe li { overflow: hidden; border: 1px solid var(--trait); border-radius: 20px; background: var(--bleu); }
 .equipe img { width: 100%; aspect-ratio: 1 / 1.12; object-fit: cover; object-position: 50% 24%; }
-.equipe h3 { margin: 20px 22px 0; }
-.equipe p { margin: 2px 22px 22px; color: var(--doux); font-size: 1rem; }
-.equipe .titre p { margin: 14px 0 0; font-size: 1.08rem; }
+.equipe li > div { padding: 24px 24px 26px; }
+.equipe h3 { font-size: 1.38rem; line-height: 1.25; letter-spacing: -.02em; }
+.equipe li p { color: var(--doux); font-size: 1rem; line-height: 1.5; }
+.equipe li .fonction { margin-top: 8px; color: var(--orange); font-weight: 600; }
+.reseaux { display: flex; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--trait); }
+.reseaux a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(169 191 216 / .4); border-radius: 50%; transition: background .2s, color .2s; }
+.reseaux a:hover { background: var(--orange); border-color: var(--orange); color: var(--fond); }
+.reseaux svg { width: 20px; }
 
 .questions { padding-top: 0; scroll-margin-top: 40px; }
 .questions .large > div:last-child { columns: 2; column-gap: 16px; }

@@ -60,10 +60,19 @@ export const etapes = [
   { nom: 'Vous publiez', texte: 'Vous recevez vos fichiers dans les bons formats, prêts à partager.' },
 ]
 
-export const equipe = [
-  { nom: 'Marius Yameogo', role: 'CEO, marketing digital', photo: 'Marius' },
-  { nom: 'Achille Damiba', role: 'Infographiste', photo: 'Damiba' },
-  { nom: 'Gloria', role: 'Communication et voix off', photo: 'Gloria' },
+export interface Membre {
+  nom: string
+  fonction: string
+  domaine: string
+  photo: string
+  // Adresses complètes des profils. Un réseau absent ne s'affiche pas.
+  liens: { facebook?: string; linkedin?: string; instagram?: string }
+}
+
+export const equipe: Membre[] = [
+  { nom: 'Marius Yameogo', fonction: 'CEO', domaine: 'Marketing digital', photo: 'Marius', liens: {} },
+  { nom: 'Achille Damiba', fonction: 'Infographiste', domaine: 'Identité et supports visuels', photo: 'Damiba', liens: {} },
+  { nom: 'Gloria', fonction: 'Chargée de communication', domaine: 'Voix off', photo: 'Gloria', liens: {} },
 ]
 
 export const questions = [

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowRight, Check, Clapperboard, GraduationCap, Mail, MapPin, Megaphone, Palette, Phone, Presentation, ThumbsUp } from 'lucide-react'
+import { ArrowRight, Check, Clapperboard, Facebook, GraduationCap, Instagram, Linkedin, Mail, MapPin, Megaphone, Palette, Phone, Presentation, ThumbsUp } from 'lucide-react'
 import { contact, defilant, equipe, etapes, menu, questions, reperes, services } from './contenu'
 import EnTete from './components/EnTete'
 import Formulaire from './components/Formulaire'
@@ -14,6 +14,12 @@ const icones = {
   formation: Megaphone,
   memoire: GraduationCap,
 }
+
+const reseaux = [
+  { cle: 'facebook', nom: 'Facebook', Icone: Facebook },
+  { cle: 'linkedin', nom: 'LinkedIn', Icone: Linkedin },
+  { cle: 'instagram', nom: 'Instagram', Icone: Instagram },
+] as const
 
 const Titre = ({ children, intro }: { children: ReactNode; intro?: string }) => (
   <div className="titre">
@@ -110,8 +116,18 @@ const App = () => (
             {equipe.map((m) => (
               <li key={m.nom}>
                 <img src={`images/${m.photo}_opt.webp`} alt={`Portrait de ${m.nom}`} width="500" height="725" loading="lazy" />
-                <h3>{m.nom}</h3>
-                <p>{m.role}</p>
+                <div>
+                  <h3>{m.nom}</h3>
+                  <p className="fonction">{m.fonction}</p>
+                  <p>{m.domaine}</p>
+                  {Object.values(m.liens).some(Boolean) && (
+                    <div className="reseaux">
+                      {reseaux.map(({ cle, nom, Icone }) => m.liens[cle] && (
+                        <a key={cle} href={m.liens[cle]} target="_blank" rel="noopener noreferrer" aria-label={`${nom} de ${m.nom}`}><Icone aria-hidden="true" /></a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </li>
             ))}
           </ul>
