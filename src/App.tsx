@@ -1,92 +1,111 @@
-import { Clapperboard, FileText, GraduationCap, MapPin, Mail, Megaphone, Palette, Phone, Presentation, ShoppingBag, ThumbsUp } from 'lucide-react'
-import { apprisAvecVous, contact, equipe, etapes, faitPourVous, menu, questions, type Service } from './contenu'
+import type { ReactNode } from 'react'
+import { ArrowRight, Check, Clapperboard, GraduationCap, Mail, MapPin, Megaphone, Palette, Phone, Presentation, ThumbsUp } from 'lucide-react'
+import { contact, defilant, equipe, etapes, menu, questions, reperes, services } from './contenu'
 import EnTete from './components/EnTete'
 import Formulaire from './components/Formulaire'
 import Videos from './components/Videos'
 import { BoutonWhatsApp } from './components/WhatsApp'
 
 const icones = {
-  video: Clapperboard,
   facebook: ThumbsUp,
+  video: Clapperboard,
   visuel: Palette,
   presentation: Presentation,
-  marketing: Megaphone,
-  vente: ShoppingBag,
+  formation: Megaphone,
   memoire: GraduationCap,
 }
 
-const LigneService = ({ s }: { s: Service }) => {
-  const Icone = icones[s.icone] ?? FileText
-  return (
-    <li>
-      <span className="icone"><Icone aria-hidden="true" /></span>
-      <div>
-        <h4>{s.nom}</h4>
-        <p>{s.texte}</p>
-        <BoutonWhatsApp className="lien" message={`Bonjour Digiflow, je suis intéressé par : ${s.nom}.`}>En parler</BoutonWhatsApp>
-      </div>
-    </li>
-  )
-}
+const Titre = ({ children, intro }: { children: ReactNode; intro?: string }) => (
+  <div className="titre">
+    <h2>{children}</h2>
+    {intro && <p>{intro}</p>}
+  </div>
+)
 
 const App = () => (
   <>
+    <a className="passer" href="#contenu">Aller au contenu</a>
     <EnTete />
-    <main>
+    <main id="contenu">
       <section id="accueil" className="accueil">
         <div className="large">
-          <div className="accroche">
-            <h1>Faites-vous connaître. Vendez plus.</h1>
-            <p>Digiflow est une agence de communication digitale à Koudougou. Nous créons vos vidéos et vos visuels, et nous animons votre page Facebook pour que vos clients vous trouvent.</p>
-            <div className="actions">
-              <BoutonWhatsApp message="Bonjour Digiflow, je voudrais un devis.">Demander un devis gratuit</BoutonWhatsApp>
-              <a className="bouton clair" href="#realisations">Voir nos vidéos</a>
-            </div>
+          <h1><span>L’agence digitale</span> qui fait vendre vos produits et services</h1>
+          <p>Digiflow accompagne les entreprises, les commerces et les organisations du Burkina Faso&nbsp;: vidéos, page Facebook, identité visuelle et formations.</p>
+          <div className="actions">
+            <BoutonWhatsApp message="Bonjour Digiflow, je voudrais un devis.">Obtenir un devis gratuit</BoutonWhatsApp>
+            <a className="bouton contour" href="#realisations">Voir nos réalisations</a>
           </div>
-          <div className="affiches" aria-hidden="true">
-            <img src="videos/erreurs-facebook.webp" alt="" width="540" height="960" />
-            <img src="videos/powerpoint.webp" alt="" width="540" height="960" />
-            <img src="videos/aicha-delice.webp" alt="" width="540" height="960" />
+        </div>
+      </section>
+
+      <div className="defilant" aria-hidden="true">
+        <div>{[...defilant, ...defilant].map((d, i) => <span key={i}>{d}</span>)}</div>
+      </div>
+
+      <section className="apropos">
+        <div className="large">
+          <dl>
+            {reperes.map((r) => (
+              <div key={r.nom}>
+                <dt><b>{r.valeur}</b> {r.nom}</dt>
+                <dd>{r.texte}</dd>
+              </div>
+            ))}
+          </dl>
+          <div>
+            <h2>Une équipe burkinabè qui <span>connaît votre marché</span></h2>
+            <p>Nous vivons et travaillons à Koudougou. Nous parlons à vos clients avec des mots, des images et des exemples qu’ils reconnaissent.</p>
+            <p>Chaque projet commence par votre activité&nbsp;: ce que vous vendez, à qui, et ce qui freine vos ventes aujourd’hui. Le format vient ensuite.</p>
           </div>
         </div>
       </section>
 
       <section id="services" className="services">
         <div className="large">
-          <h2>Ce que nous faisons</h2>
-          <div className="familles">
-            <div>
-              <h3>Nous le faisons pour vous</h3>
-              <ul>{faitPourVous.map((s) => <LigneService key={s.nom} s={s} />)}</ul>
-            </div>
-            <div className="former">
-              <h3>Nous vous formons et vous accompagnons</h3>
-              <ul>{apprisAvecVous.map((s) => <LigneService key={s.nom} s={s} />)}</ul>
-            </div>
-          </div>
+          <Titre intro="Six services, à prendre séparément ou ensemble.">Nos domaines <span>d’expertise</span></Titre>
+          <ul>
+            {services.map((s) => {
+              const Icone = icones[s.icone]
+              return (
+                <li key={s.nom}>
+                  <Icone className="icone" aria-hidden="true" />
+                  <h3>{s.nom} <span>{s.accent}</span></h3>
+                  <p>{s.texte}</p>
+                  <ul>{s.points.map((p) => <li key={p}><Check aria-hidden="true" />{p}</li>)}</ul>
+                  <BoutonWhatsApp className="lien" message={`Bonjour Digiflow, je voudrais un renseignement : ${s.nom} ${s.accent}.`}>En parler sur WhatsApp</BoutonWhatsApp>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </section>
 
       <section id="realisations" className="realisations">
         <div className="large">
-          <h2>Regardez notre travail</h2>
-          <p className="intro">Des vidéos écrites, animées et montées par Digiflow. Touchez une image pour la lancer.</p>
+          <Titre intro="Des vidéos écrites, animées et montées par Digiflow. Touchez une image pour la lancer.">Quelques <span>réalisations</span></Titre>
           <Videos />
         </div>
       </section>
 
       <section className="etapes">
         <div className="large">
-          <h2>Comment ça se passe</h2>
+          <Titre intro="Quatre étapes, et rien ne part sans votre accord.">Comment nous <span>travaillons</span></Titre>
           <ol>
-            {etapes.map((e) => <li key={e.nom}><h3>{e.nom}</h3><p>{e.texte}</p></li>)}
+            {etapes.map((e, i) => (
+              <li key={e.nom}>
+                <b aria-hidden="true">{i + 1}</b>
+                <h3>{e.nom}</h3>
+                <p>{e.texte}</p>
+                {i < etapes.length - 1 && <ArrowRight aria-hidden="true" />}
+              </li>
+            ))}
           </ol>
         </div>
       </section>
 
       <section id="equipe" className="equipe">
         <div className="large">
-          <h2>Trois personnes à votre écoute</h2>
+          <Titre intro="Vous savez à qui vous parlez.">L’équipe <span>derrière</span> vos projets</Titre>
           <ul>
             {equipe.map((m) => (
               <li key={m.nom}>
@@ -101,7 +120,7 @@ const App = () => (
 
       <section id="questions" className="questions">
         <div className="large">
-          <h2>Vos questions</h2>
+          <Titre>Vos questions, <span>nos réponses</span></Titre>
           <div>
             {questions.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.r}</p></details>)}
           </div>
@@ -111,13 +130,12 @@ const App = () => (
       <section id="contact" className="contact">
         <div className="large">
           <div>
-            <h2>Parlons de votre activité</h2>
-            <p>Un seul numéro, pour WhatsApp et pour les appels.</p>
+            <h2>Prêt à démarrer <span>votre projet&nbsp;?</span></h2>
+            <p>Dites-nous ce que vous voulez vendre ou faire connaître. Le devis est gratuit et sans engagement.</p>
             <ul>
-              <li><Phone aria-hidden="true" /><a className="numero" href={`tel:+${contact.numero}`}>{contact.telephone}</a></li>
-              <li><Mail aria-hidden="true" /><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-              <li><ThumbsUp aria-hidden="true" /><a href={contact.facebook} target="_blank" rel="noopener noreferrer">Notre page Facebook</a></li>
-              <li><MapPin aria-hidden="true" />{contact.ville}</li>
+              <li><Phone aria-hidden="true" /><div>WhatsApp et appels<a href={`tel:+${contact.numero}`}>{contact.telephone}</a></div></li>
+              <li><Mail aria-hidden="true" /><div>E-mail<a href={`mailto:${contact.email}`}>{contact.email}</a></div></li>
+              <li><MapPin aria-hidden="true" /><div>Adresse<b>{contact.ville}</b></div></li>
             </ul>
           </div>
           <Formulaire />
@@ -132,14 +150,22 @@ const App = () => (
           <p>L’expertise qui propulse votre succès.</p>
         </div>
         <nav aria-label="Bas de page">
+          <h3>Navigation</h3>
           {menu.map((m) => <a key={m.lien} href={m.lien}>{m.nom}</a>)}
         </nav>
-        <nav aria-label="Réseaux">
-          <BoutonWhatsApp className="">WhatsApp</BoutonWhatsApp>
+        <nav aria-label="Nous suivre">
+          <h3>Nous suivre</h3>
           <a href={contact.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
           {contact.instagram && <a href={contact.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>}
+          <BoutonWhatsApp className="">WhatsApp</BoutonWhatsApp>
         </nav>
-        <small>© {new Date().getFullYear()} Digiflow, Koudougou. Ce site n’utilise pas de cookies et n’enregistre pas vos messages.</small>
+        <nav aria-label="Coordonnées">
+          <h3>Contact</h3>
+          <a href={`tel:+${contact.numero}`}>{contact.telephone}</a>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <span>{contact.ville}</span>
+        </nav>
+        <small>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> Digiflow. Ce site n’utilise pas de cookies et n’enregistre pas vos messages.</small>
       </div>
     </footer>
   </>

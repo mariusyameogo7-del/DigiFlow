@@ -6,7 +6,7 @@ export const contact = {
   email: 'digiflow42@gmail.com',
   ville: 'Koudougou, Burkina Faso',
   facebook: 'https://www.facebook.com/profile.php?id=61581465117188',
-  // Coller ici l'adresse du compte Instagram quand il sera créé : le lien apparaîtra tout seul.
+  // Coller ici l'adresse du compte Instagram quand il sera créé\u00a0: le lien apparaîtra tout seul.
   instagram: '',
 }
 
@@ -21,23 +21,29 @@ export const menu = [
   { nom: 'Contact', lien: '#contact' },
 ]
 
-export interface Service {
-  nom: string
-  texte: string
-  icone: 'video' | 'facebook' | 'visuel' | 'presentation' | 'marketing' | 'vente' | 'memoire'
-}
+export const defilant = ['Vidéos publicitaires', 'Gestion de page Facebook', 'Identité visuelle', 'Présentations PowerPoint', 'Marketing digital', 'Vente en ligne', 'Mémoires et rapports']
 
-export const faitPourVous: Service[] = [
-  { nom: 'Vidéos publicitaires', icone: 'video', texte: 'Du script au montage, avec voix off, sous-titres et musique. Prêtes pour Facebook, TikTok et les statuts WhatsApp.' },
-  { nom: 'Gestion de page Facebook', icone: 'facebook', texte: 'Nous préparons vos publications, vos visuels et votre calendrier pour que votre page reste active.' },
-  { nom: 'Logos, flyers et cartes de visite', icone: 'visuel', texte: 'Une identité claire, la même partout : enseigne, réseaux sociaux et papier.' },
-  { nom: 'Présentations PowerPoint', icone: 'presentation', texte: 'Bilan, projet ou soutenance : des diapositives animées et soignées, dans un fichier que vous pouvez modifier.' },
+export const reperes = [
+  { valeur: '3', nom: 'personnes', texte: 'dans l’équipe, du premier message à la livraison' },
+  { valeur: '1', nom: 'numéro', texte: 'pour tout suivre, par WhatsApp ou par appel' },
+  { valeur: '0 F', nom: 'le devis', texte: 'gratuit, avant de vous engager' },
 ]
 
-export const apprisAvecVous: Service[] = [
-  { nom: 'Marketing digital', icone: 'marketing', texte: 'Formation et accompagnement pour faire connaître votre activité en ligne.' },
-  { nom: 'Vente en ligne', icone: 'vente', texte: 'Formation et coaching pour présenter vos produits, répondre aux clients et conclure.' },
-  { nom: 'Mémoires et rapports', icone: 'memoire', texte: 'Accompagnement : méthode, plan, correction et mise en forme.' },
+export interface Service {
+  nom: string
+  accent: string
+  texte: string
+  points: string[]
+  icone: 'video' | 'facebook' | 'visuel' | 'presentation' | 'formation' | 'memoire'
+}
+
+export const services: Service[] = [
+  { nom: 'Votre page Facebook', accent: 'toujours active', icone: 'facebook', texte: 'Nous préparons vos publications, vos visuels et votre calendrier pour que vos clients vous trouvent et vous écrivent.', points: ['Calendrier de publication', 'Textes et visuels', 'Conseils pour vendre'] },
+  { nom: 'Vidéos publicitaires', accent: 'et montage', icone: 'video', texte: 'Du script au montage, pour Facebook, TikTok et les statuts WhatsApp. Vos produits au premier plan, votre contact à la fin.', points: ['Script et voix off', 'Sous-titres et musique', 'Formats pour chaque réseau'] },
+  { nom: 'Une identité visuelle', accent: 'cohérente', icone: 'visuel', texte: 'Un logo clair et des supports qui se ressemblent, de votre enseigne à vos réseaux sociaux.', points: ['Logos', 'Flyers', 'Cartes de visite'] },
+  { nom: 'Présentations PowerPoint', accent: 'animées', icone: 'presentation', texte: 'Bilan, projet ou soutenance\u00a0: des diapositives soignées, dans un fichier que vous pouvez modifier.', points: ['Bilans et projets', 'Soutenances', 'Modèles réutilisables'] },
+  { nom: 'Formations', accent: 'et coaching', icone: 'formation', texte: 'Nous vous apprenons à faire connaître votre activité en ligne et à conclure vos ventes.', points: ['Marketing digital', 'Techniques de vente en ligne', 'Accompagnement sur votre page'] },
+  { nom: 'Accompagnement', accent: 'pour les mémoires', icone: 'memoire', texte: 'Nous aidons les étudiants et les professionnels à structurer et à présenter leurs mémoires et rapports.', points: ['Méthode et plan', 'Correction', 'Mise en forme'] },
 ]
 
 export const videos = [
@@ -48,7 +54,7 @@ export const videos = [
 ]
 
 export const etapes = [
-  { nom: 'Vous nous écrivez', texte: 'Quelques lignes sur WhatsApp : votre activité, ce que vous voulez vendre, votre date.' },
+  { nom: 'Vous nous écrivez', texte: 'Quelques lignes sur WhatsApp\u00a0: votre activité, ce que vous voulez vendre, votre date.' },
   { nom: 'Nous proposons', texte: 'Une idée adaptée à vos clients et un devis clair, avant de commencer.' },
   { nom: 'Vous validez', texte: 'Vous voyez le travail, vous demandez vos corrections.' },
   { nom: 'Vous publiez', texte: 'Vous recevez vos fichiers dans les bons formats, prêts à partager.' },
@@ -61,12 +67,12 @@ export const equipe = [
 ]
 
 export const questions = [
-  { q: 'Combien coûte une vidéo, un logo ou la gestion d’une page ?', r: 'Le prix dépend de votre besoin : durée, nombre de visuels, délai. Écrivez-nous sur WhatsApp, le devis est gratuit.' },
-  { q: 'Comment commencer ?', r: 'Envoyez un message au +226 74 51 48 82 avec votre activité et ce que vous souhaitez. Des photos de vos produits nous aident beaucoup.' },
-  { q: 'Je n’ai pas encore de logo ni de page Facebook. C’est un problème ?', r: 'Non. Nous pouvons commencer par là : le logo d’abord, puis la page et les premières publications.' },
-  { q: 'Pourrai-je modifier ma présentation PowerPoint moi-même ?', r: 'Oui. Vous recevez le fichier PowerPoint, avec des textes et des chiffres que vous pouvez changer.' },
-  { q: 'Comment aidez-vous les étudiants ?', r: 'Nous les accompagnons sur la méthode, le plan, la correction et la mise en forme du mémoire, ainsi que sur la présentation de soutenance.' },
-  { q: 'Où êtes-vous ?', r: 'À Koudougou. Les échanges se font aussi à distance, par WhatsApp.' },
+  { q: 'Combien coûte une vidéo, un logo ou la gestion d’une page\u00a0?', r: 'Le prix dépend de votre besoin\u00a0: durée, nombre de visuels, délai. Écrivez-nous sur WhatsApp, le devis est gratuit.' },
+  { q: 'Comment commencer\u00a0?', r: 'Envoyez un message au +226 74 51 48 82 avec votre activité et ce que vous souhaitez. Des photos de vos produits nous aident beaucoup.' },
+  { q: 'Je n’ai pas encore de logo ni de page Facebook. C’est un problème\u00a0?', r: 'Non. Nous pouvons commencer par là\u00a0: le logo d’abord, puis la page et les premières publications.' },
+  { q: 'Pourrai-je modifier ma présentation PowerPoint moi-même\u00a0?', r: 'Oui. Vous recevez le fichier PowerPoint, avec des textes et des chiffres que vous pouvez changer.' },
+  { q: 'Comment aidez-vous les étudiants\u00a0?', r: 'Nous les accompagnons sur la méthode, le plan, la correction et la mise en forme du mémoire, ainsi que sur la présentation de soutenance.' },
+  { q: 'Où êtes-vous\u00a0?', r: 'À Koudougou. Les échanges se font aussi à distance, par WhatsApp.' },
 ]
 
 export const besoins = [

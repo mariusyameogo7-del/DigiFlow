@@ -27,3 +27,4 @@ animations.md
 *.njsproj
 *.sln
 *.sw?
+.page
