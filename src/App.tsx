@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowRight, Check, Clapperboard, Facebook, GraduationCap, Instagram, Linkedin, Mail, MapPin, Megaphone, Palette, Phone, Presentation, ThumbsUp } from 'lucide-react'
+import { ArrowRight, Check, Clapperboard, Facebook, Globe, GraduationCap, Instagram, Linkedin, Mail, MapPin, Megaphone, Palette, Phone, Presentation, ThumbsUp } from 'lucide-react'
 import { contact, defilant, equipe, etapes, menu, questions, reperes, services } from './contenu'
 import EnTete from './components/EnTete'
 import Formulaire from './components/Formulaire'
@@ -9,6 +9,7 @@ import { BoutonWhatsApp } from './components/WhatsApp'
 const icones = {
   facebook: ThumbsUp,
   video: Clapperboard,
+  site: Globe,
   visuel: Palette,
   presentation: Presentation,
   formation: Megaphone,
@@ -36,7 +37,7 @@ const App = () => (
       <section id="accueil" className="accueil">
         <div className="large">
           <h1><span>L’agence digitale</span> qui fait vendre vos produits et services</h1>
-          <p>Digiflow accompagne les entreprises, les commerces et les organisations du Burkina Faso&nbsp;: vidéos, page Facebook, identité visuelle et formations.</p>
+          <p>Digiflow accompagne les entreprises, les commerces et les organisations du Burkina Faso&nbsp;: vidéos, page Facebook, sites web, identité visuelle et formations.</p>
           <div className="actions">
             <BoutonWhatsApp message="Bonjour Digiflow, je voudrais un devis.">Obtenir un devis gratuit</BoutonWhatsApp>
             <a className="bouton contour" href="#realisations">Voir nos réalisations</a>
@@ -68,7 +69,7 @@ const App = () => (
 
       <section id="services" className="services">
         <div className="large">
-          <Titre intro="Six services, à prendre séparément ou ensemble.">Nos domaines <span>d’expertise</span></Titre>
+          <Titre intro="Sept services, à prendre séparément ou ensemble.">Nos domaines <span>d’expertise</span></Titre>
           <ul>
             {services.map((s) => {
               const Icone = icones[s.icone]

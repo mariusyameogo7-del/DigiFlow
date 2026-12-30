@@ -52,7 +52,7 @@ section { padding-block: clamp(68px, 9vw, 120px); }
   radial-gradient(ellipse 80% 80% at 50% 100%, #00254f 0%, transparent 75%); }
 .accueil h1 { max-width: 15em; margin-inline: auto; }
 .accueil h1 span { display: block; }
-.accueil p { max-width: 37em; margin: 28px auto 38px; color: #c6d5e7; font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
+.accueil p { text-wrap: balance; max-width: 37em; margin: 28px auto 38px; color: #c6d5e7; font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 
 .defilant { overflow: hidden; border-block: 1px solid var(--trait); background: var(--bleu); }
@@ -72,8 +72,10 @@ section { padding-block: clamp(68px, 9vw, 120px); }
 .apropos dd { margin-top: 6px; color: var(--doux); }
 .apropos p { margin-top: 22px; color: var(--doux); font-size: 1.08rem; }
 
-.services > div > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.services > div > ul > li { display: flex; flex-direction: column; padding: 32px 30px 22px; border: 1px solid var(--trait); border-radius: 20px; background: var(--bleu); transition: border-color .2s; }
+.services > div > ul { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.services > div > ul > li { grid-column: span 3; }
+.services > div > ul > li:nth-child(-n + 3) { grid-column: span 4; }
+.services > div > ul > li { display: flex; flex-direction: column; padding: 32px 26px 22px; border: 1px solid var(--trait); border-radius: 20px; background: var(--bleu); transition: border-color .2s; }
 .services > div > ul > li:hover { border-color: var(--orange); }
 .icone { width: 34px; height: 34px; margin-bottom: 22px; color: var(--orange); stroke-width: 1.6; }
 .services h3 { font-size: 1.3rem; }
@@ -172,6 +174,8 @@ footer small { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var
   .entete nav a { padding-block: 14px; font-size: 1.12rem; }
   .entete nav a + a { border-top: 1px solid var(--trait); }
   .services > div > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services > div > ul > li:nth-child(n) { grid-column: auto; }
+  .services > div > ul > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .videos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 12px; scroll-padding-inline: 20px; }
   .videos figure { flex: 0 0 min(66vw, 280px); scroll-snap-align: start; animation: none; }
   .etapes ol { grid-template-columns: 1fr 1fr; }
