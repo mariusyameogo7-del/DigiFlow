@@ -20,4 +20,4 @@ npm run build    # crée le site prêt à publier dans dist/
 ## À la mise en ligne
 
 Le contenu de `dist/` se publie chez n'importe quel hébergeur de sites statiques.
-Dans `index.html`, remplacer `/partage.jpg` par l'adresse complète avec le nom de domaine.
+Le site est réglé pour https://digiflowbf.com. Si le domaine change, corriger `index.html`, `public/robots.txt` et `public/sitemap.xml`.
